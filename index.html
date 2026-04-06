@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HTML Cheat Sheet — Njabulo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0e0c;
+    --surface: #191815;
+    --card: #1f1e1a;
+    --border: #2e2c27;
+    --accent: #c8a96e;
+    --accent2: #7eb89a;
+    --accent3: #c97b6e;
+    --accent4: #7e9bc8;
+    --text: #e8e4d9;
+    --muted: #7a7769;
+    --tag-bg: #252318;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2.5rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .site-header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .site-header h1 span { font-style: italic; color: var(--text); }
+  .header-meta { font-size: 11px; color: var(--muted); }
+
+  /* SEARCH */
+  .search-wrap { padding: 1.25rem 2.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+  #search {
+    width: 100%;
+    max-width: 480px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #search:focus { border-color: var(--accent); }
+  #search::placeholder { color: var(--muted); }
+
+  /* CATEGORY FILTERS */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 1.25rem 2.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-btn {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #0f0e0c; font-weight: 500; }
+
+  /* LAYOUT */
+  .content { padding: 2rem 2.5rem; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    padding: 1.1rem 1.25rem;
+    transition: background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card:hover { background: #242219; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tag-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+  .cat-pill {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .cat-structure { background: #1a2e25; color: var(--accent2); }
+  .cat-text     { background: #2e1a1a; color: #d49090; }
+  .cat-links    { background: #1a1f2e; color: var(--accent4); }
+  .cat-lists    { background: #2e271a; color: #d4bb90; }
+  .cat-media    { background: #2a1a2e; color: #b890d4; }
+  .cat-forms    { background: #2e1a26; color: #d490b8; }
+  .cat-semantic { background: #1a2a2e; color: #90c4d4; }
+  .cat-special  { background: #252318; color: var(--muted); }
+
+  .meaning {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .example-block {
+    background: var(--tag-bg);
+    border-left: 2px solid var(--border);
+    border-radius: 0 4px 4px 0;
+    padding: 6px 10px;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .example-block .kw  { color: var(--accent4); }
+  .example-block .val { color: var(--accent2); }
+  .example-block .tag { color: var(--accent); }
+  .tip {
+    font-size: 11px;
+    color: var(--accent2);
+    margin-top: 2px;
+    padding-left: 2px;
+  }
+  .tip::before { content: '★ '; }
+
+  .card.hidden { display: none; }
+
+  /* ENTITIES SECTION */
+  .entities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  .ent-card {
+    background: var(--card);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ent-symbol { font-size: 1.4rem; color: var(--accent); min-width: 28px; }
+  .ent-info {}
+  .ent-code { font-size: 11px; color: var(--accent4); }
+  .ent-name { font-size: 11px; color: var(--muted); }
+
+  /* ATTRIBUTES SECTION */
+  .attr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .attr-card {
+    background: var(--card);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .attr-name { font-size: 13px; font-weight: 500; color: var(--accent3); }
+  .attr-desc { font-size: 12px; color: var(--text); }
+  .attr-ex { font-size: 11px; color: var(--muted); }
+
+  /* RULES SECTION */
+  .rules-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .rules-list li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .rule-num {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #0f0e0c;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* EMPTY STATE */
+  .empty { padding: 3rem; text-align: center; color: var(--muted); font-size: 13px; display: none; }
+
+  /* FOOTER */
+  .site-footer {
+    margin-top: 3rem;
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .site-header, .search-wrap, .filters, .content { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .grid, .entities-grid, .attr-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>HTML <span>Cheat Sheet</span></h1>
+  <div class="header-meta">Njabulo Mahumane · The Daily Grind Project · IWED5112</div>
+</header>
+
+<div class="search-wrap">
+  <input type="text" id="search" placeholder="Search tags, e.g. img, form, section..." autocomplete="off" />
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="all">All tags</button>
+  <button class="filter-btn" data-cat="structure">Structure</button>
+  <button class="filter-btn" data-cat="text">Text</button>
+  <button class="filter-btn" data-cat="links">Links &amp; Images</button>
+  <button class="filter-btn" data-cat="lists">Lists</button>
+  <button class="filter-btn" data-cat="forms">Forms</button>
+  <button class="filter-btn" data-cat="semantic">Semantic</button>
+  <button class="filter-btn" data-cat="special">Special</button>
+</div>
+
+<div class="content">
+
+  <div class="section-label" id="label-main">Tags</div>
+  <div class="grid" id="tag-grid"></div>
+  <div class="empty" id="empty-state">No tags match your search.</div>
+
+  <div class="section-label" id="label-entities">HTML Entities — special characters</div>
+  <div class="entities-grid">
+    <div class="ent-card"><div class="ent-symbol">&amp;</div><div class="ent-info"><div class="ent-code">&amp;amp;</div><div class="ent-name">Ampersand (&amp;)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&copy;</div><div class="ent-info"><div class="ent-code">&amp;copy;</div><div class="ent-name">Copyright (©)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&lt;</div><div class="ent-info"><div class="ent-code">&amp;lt;</div><div class="ent-name">Less than (&lt;)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&gt;</div><div class="ent-info"><div class="ent-code">&amp;gt;</div><div class="ent-name">Greater than (&gt;)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&nbsp;</div><div class="ent-info"><div class="ent-code">&amp;nbsp;</div><div class="ent-name">Non-breaking space</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&mdash;</div><div class="ent-info"><div class="ent-code">&amp;mdash;</div><div class="ent-name">Em dash (—)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&reg;</div><div class="ent-info"><div class="ent-code">&amp;reg;</div><div class="ent-name">Registered (®)</div></div></div>
+    <div class="ent-card"><div class="ent-symbol">&trade;</div><div class="ent-info"><div class="ent-code">&amp;trade;</div><div class="ent-name">Trademark (™)</div></div></div>
+  </div>
+
+  <div class="section-label" id="label-attrs">Key Attributes</div>
+  <div class="attr-grid">
+    <div class="attr-card"><div class="attr-name">id="..."</div><div class="attr-desc">Unique name for one element. Used for CSS targeting and anchor links.</div><div class="attr-ex">&lt;section id="hero"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">class="..."</div><div class="attr-desc">A label you can reuse on many elements. Used heavily in CSS.</div><div class="attr-ex">&lt;div class="gallery-grid"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">href="..."</div><div class="attr-desc">The destination URL or filename for a link tag.</div><div class="attr-ex">&lt;a href="about.html"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">src="..."</div><div class="attr-desc">The file path or URL of an image or script.</div><div class="attr-ex">&lt;img src="images/latte.jpg"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">alt="..."</div><div class="attr-desc">Describes an image for screen readers and SEO. Always required on img.</div><div class="attr-ex">&lt;img alt="Latte with latte art"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">for="..."</div><div class="attr-desc">Links a label to its input. Value must match the input's id.</div><div class="attr-ex">&lt;label for="email"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">name="..."</div><div class="attr-desc">Identifies the input's data when a form is submitted.</div><div class="attr-ex">&lt;input name="email"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">type="..."</div><div class="attr-desc">Sets the kind of input field: text, email, password, submit, etc.</div><div class="attr-ex">&lt;input type="email"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">placeholder="..."</div><div class="attr-desc">Hint text shown inside an empty input field.</div><div class="attr-ex">&lt;input placeholder="your@email.com"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">required</div><div class="attr-desc">Makes a form field mandatory. No value needed — just write the word.</div><div class="attr-ex">&lt;input required&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">target="_blank"</div><div class="attr-desc">Opens a link in a new browser tab instead of the current one.</div><div class="attr-ex">&lt;a href="..." target="_blank"&gt;</div></div>
+    <div class="attr-card"><div class="attr-name">style="..."</div><div class="attr-desc">Inline CSS applied directly on one element. Avoid overusing — CSS files are better.</div><div class="attr-ex">&lt;p style="color: red;"&gt;</div></div>
+  </div>
+
+  <div class="section-label" id="label-rules">Golden rules to remember</div>
+  <ul class="rules-list">
+    <li><span class="rule-num">1</span>Every opening tag needs a closing tag — &lt;p&gt;text&lt;/p&gt;. Void tags (img, input, br, hr, meta, link) are self-closing and need no closing tag.</li>
+    <li><span class="rule-num">2</span>Never skip heading levels. Start at h1, go to h2, then h3. Never jump from h1 to h3.</li>
+    <li><span class="rule-num">3</span>Every &lt;img&gt; must have an alt attribute. Leave it empty (alt="") only for purely decorative images that add no information.</li>
+    <li><span class="rule-num">4</span>Every &lt;label&gt; must have a matching &lt;input&gt; connected via for="id". This is an accessibility requirement.</li>
+    <li><span class="rule-num">5</span>Use semantic tags first. Only use &lt;div&gt; when no semantic tag fits. &lt;section&gt;, &lt;article&gt;, &lt;nav&gt;, &lt;header&gt;, &lt;footer&gt; all have meaning.</li>
+    <li><span class="rule-num">6</span>Special characters must use HTML entities. Never type &amp; or &lt; directly in content — write &amp;amp; and &amp;lt; instead.</li>
+    <li><span class="rule-num">7</span>Indentation is your friend. Indent nested tags by 2 spaces so you can see the structure clearly. VS Code does this automatically.</li>
+    <li><span class="rule-num">8</span>Attribute values always go in double quotes: href="about.html" not href=about.html.</li>
+    <li><span class="rule-num">9</span>File names are case-sensitive. about.html and About.html are different files. Use lowercase and hyphens only — no spaces.</li>
+    <li><span class="rule-num">10</span>Test every link before submitting. Click every &lt;a href&gt; in the browser and make sure no 404 errors appear.</li>
+  </ul>
+
+</div>
+
+<footer class="site-footer">
+  <span>HTML Cheat Sheet · Njabulo Mahumane · IWED5112 POE</span>
+  <span>The Daily Grind Project · 2026</span>
+</footer>
+
+<script>
+const tags = [
+  // STRUCTURE
+  { name: '&lt;!DOCTYPE html&gt;', cat: 'structure', meaning: 'Not a tag — a declaration. Tells the browser this is an HTML5 document. Always the very first line.', example: '&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;', tip: 'One per file, always line 1. No closing tag.' },
+  { name: '&lt;html&gt;', cat: 'structure', meaning: 'The root element that wraps the entire page. Everything goes inside here.', example: '&lt;html lang="en"&gt;\n  ...\n&lt;/html&gt;', tip: 'lang="en" tells search engines and screen readers the page language.' },
+  { name: '&lt;head&gt;', cat: 'structure', meaning: 'Invisible to the user. Holds meta info about the page: title, character set, viewport settings, CSS links.', example: '&lt;head&gt;\n  &lt;meta charset="UTF-8"&gt;\n  &lt;title&gt;Page Title&lt;/title&gt;\n&lt;/head&gt;', tip: 'Nothing in here shows on screen.' },
+  { name: '&lt;body&gt;', cat: 'structure', meaning: 'Everything the user sees goes inside body. All your visible content lives here.', example: '&lt;body&gt;\n  &lt;h1&gt;Hello&lt;/h1&gt;\n&lt;/body&gt;', tip: 'Only one body tag per page.' },
+  { name: '&lt;meta&gt;', cat: 'structure', meaning: 'Provides metadata about the page. Self-closing — no closing tag needed.', example: '&lt;meta charset="UTF-8"&gt;\n&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;', tip: 'The viewport meta is what makes your site mobile-friendly.' },
+  { name: '&lt;title&gt;', cat: 'structure', meaning: 'Sets the text shown on the browser tab. Each page should have a unique, descriptive title.', example: '&lt;title&gt;The Daily Grind — Home&lt;/title&gt;', tip: 'Good titles help your SEO — be descriptive.' },
+  { name: '&lt;link&gt;', cat: 'structure', meaning: 'Links an external resource to the page — most commonly a CSS stylesheet.', example: '&lt;link rel="stylesheet" href="style.css"&gt;', tip: 'You will use this in Part 2 to connect your CSS file.' },
+  { name: '&lt;div&gt;', cat: 'structure', meaning: 'Generic block container with no semantic meaning. Use it to group elements for layout and CSS targeting.', example: '&lt;div class="gallery-grid"&gt;\n  &lt;img src="..."&gt;\n&lt;/div&gt;', tip: 'Only use div when no semantic tag fits.' },
+  { name: '&lt;span&gt;', cat: 'structure', meaning: 'Generic inline container — like div but stays on the same line. Used to style a word or phrase inside a paragraph.', example: '&lt;p&gt;Open &lt;span class="highlight"&gt;Monday–Friday&lt;/span&gt;&lt;/p&gt;', tip: 'div is block (full width). span is inline (wraps text).' },
+  // SEMANTIC
+  { name: '&lt;header&gt;', cat: 'semantic', meaning: 'The top section of a page or section. Usually contains the brand name, logo, and tagline.', example: '&lt;header&gt;\n  &lt;h1&gt;The Daily Grind&lt;/h1&gt;\n&lt;/header&gt;', tip: 'Not the same as &lt;head&gt;. header is visible content.' },
+  { name: '&lt;nav&gt;', cat: 'semantic', meaning: 'A block of navigation links. Browsers and screen readers recognise this as the site menu.', example: '&lt;nav&gt;\n  &lt;ul&gt;\n    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;\n  &lt;/ul&gt;\n&lt;/nav&gt;', tip: 'Usually goes directly after the header.' },
+  { name: '&lt;main&gt;', cat: 'semantic', meaning: 'The primary content of the page. Everything unique to this page goes here.', example: '&lt;main&gt;\n  &lt;section&gt;...&lt;/section&gt;\n&lt;/main&gt;', tip: 'Only one main tag per page.' },
+  { name: '&lt;section&gt;', cat: 'semantic', meaning: 'A thematic grouping of content. Each distinct content block on a page gets its own section.', example: '&lt;section id="hero"&gt;\n  &lt;h2&gt;Great Coffee&lt;/h2&gt;\n&lt;/section&gt;', tip: 'Always give sections an id — helps with CSS and links.' },
+  { name: '&lt;article&gt;', cat: 'semantic', meaning: 'Self-contained content that makes sense on its own — a team bio, an event listing, a blog post.', example: '&lt;article&gt;\n  &lt;h3&gt;Sarah Joubert&lt;/h3&gt;\n  &lt;p&gt;Head Barista...&lt;/p&gt;\n&lt;/article&gt;', tip: 'Use inside sections for individual items.' },
+  { name: '&lt;aside&gt;', cat: 'semantic', meaning: 'Secondary content related to the main content — sidebars, callout boxes, related links.', example: '&lt;aside&gt;\n  &lt;p&gt;Opening special: free pastry today!&lt;/p&gt;\n&lt;/aside&gt;', tip: 'Not required for your project but good to know.' },
+  { name: '&lt;footer&gt;', cat: 'semantic', meaning: 'The bottom of the page. Contains address, copyright, contact details, and social links.', example: '&lt;footer&gt;\n  &lt;p&gt;&amp;copy; 2026 The Daily Grind&lt;/p&gt;\n&lt;/footer&gt;', tip: 'Use &amp;copy; for the © symbol.' },
+  { name: '&lt;address&gt;', cat: 'semantic', meaning: 'Marks up contact information — physical address, email, phone. Search engines understand this specifically.', example: '&lt;address&gt;\n  &lt;p&gt;123 Main Rd, Sedgefield&lt;/p&gt;\n  &lt;a href="mailto:hello@..."&gt;Email us&lt;/a&gt;\n&lt;/address&gt;', tip: 'Use this on your contact page for the location block.' },
+  // TEXT
+  { name: '&lt;h1&gt; – &lt;h6&gt;', cat: 'text', meaning: 'Heading tags. h1 is most important (page/brand name), h2 for major sections, h3 for sub-sections. Never skip levels.', example: '&lt;h1&gt;The Daily Grind&lt;/h1&gt;\n&lt;h2&gt;Our Menu&lt;/h2&gt;\n&lt;h3&gt;Espresso Drinks&lt;/h3&gt;', tip: 'One h1 per page. h4-h6 are rarely needed.' },
+  { name: '&lt;p&gt;', cat: 'text', meaning: 'A paragraph of text. The most basic and common text tag. Always wrap body text in p tags.', example: '&lt;p&gt;We have been serving Sedgefield since 2018.&lt;/p&gt;', tip: 'Browsers add spacing above and below p tags automatically.' },
+  { name: '&lt;strong&gt;', cat: 'text', meaning: 'Bold text that is also semantically important. Use for labels, key terms, warnings.', example: '&lt;p&gt;&lt;strong&gt;Date:&lt;/strong&gt; Friday 4 April&lt;/p&gt;', tip: 'Use strong not b — strong has semantic meaning.' },
+  { name: '&lt;em&gt;', cat: 'text', meaning: 'Italic text that is emphasised. Use for stress, foreign words, titles of works.', example: '&lt;p&gt;Our beans are &lt;em&gt;exceptionally&lt;/em&gt; sourced.&lt;/p&gt;', tip: 'Use em not i — em has semantic meaning.' },
+  { name: '&lt;br&gt;', cat: 'text', meaning: 'A line break inside a block of text. Self-closing — no closing tag.', example: '&lt;p&gt;123 Main Road&lt;br&gt;Sedgefield&lt;/p&gt;', tip: 'Use sparingly. New paragraphs are usually better than br.' },
+  { name: '&lt;hr&gt;', cat: 'text', meaning: 'A horizontal dividing line. Self-closing. Creates a visual separator between sections.', example: '&lt;section&gt;..&lt;/section&gt;\n&lt;hr&gt;\n&lt;section&gt;..&lt;/section&gt;', tip: 'CSS in Part 2 can style this to look much better.' },
+  { name: '&lt;blockquote&gt;', cat: 'text', meaning: 'A block of quoted content from another source. Browsers indent it by default.', example: '&lt;blockquote&gt;\n  &lt;p&gt;"Best coffee in the Garden Route."&lt;/p&gt;\n&lt;/blockquote&gt;', tip: 'Great for customer testimonials on the home page.' },
+  // LINKS & IMAGES
+  { name: '&lt;a&gt;', cat: 'links', meaning: 'Anchor tag — creates a clickable hyperlink. href sets the destination: another page, URL, email, phone, or section id.', example: '&lt;a href="about.html"&gt;Our Story&lt;/a&gt;\n&lt;a href="mailto:hi@..."&gt;Email us&lt;/a&gt;\n&lt;a href="tel:+27..."&gt;Call us&lt;/a&gt;\n&lt;a href="#hero"&gt;Jump to hero&lt;/a&gt;', tip: 'Add target="_blank" to open links in a new tab.' },
+  { name: '&lt;img&gt;', cat: 'links', meaning: 'Displays an image. Self-closing. src is the file path, alt is the description. Both are required.', example: '&lt;img src="images/latte.jpg" alt="Latte with foam art on a wooden table" /&gt;', tip: 'Create an images/ folder in your project and put all photos there.' },
+  { name: '&lt;iframe&gt;', cat: 'links', meaning: 'Embeds another webpage inside yours. Used for Google Maps, YouTube videos, and other external content.', example: '&lt;iframe\n  src="https://maps.google.com/..."\n  width="600"\n  height="450"\n  loading="lazy"\n  title="Our location"&gt;\n&lt;/iframe&gt;', tip: 'Get your embed code directly from Google Maps — click Share then Embed.' },
+  // LISTS
+  { name: '&lt;ul&gt;', cat: 'lists', meaning: 'Unordered list — bullet points. Use for items where order does not matter, like a menu or a nav.', example: '&lt;ul&gt;\n  &lt;li&gt;Cold Brew — R45&lt;/li&gt;\n  &lt;li&gt;Iced Latte — R42&lt;/li&gt;\n&lt;/ul&gt;', tip: 'CSS removes the bullet points in Part 2 when styling your nav.' },
+  { name: '&lt;ol&gt;', cat: 'lists', meaning: 'Ordered list — numbered. Use when sequence matters: steps, rankings, instructions.', example: '&lt;ol&gt;\n  &lt;li&gt;Order at the counter&lt;/li&gt;\n  &lt;li&gt;Find a seat&lt;/li&gt;\n  &lt;li&gt;We bring it to you&lt;/li&gt;\n&lt;/ol&gt;', tip: 'Browser numbers these automatically — no need to type 1, 2, 3.' },
+  { name: '&lt;li&gt;', cat: 'lists', meaning: 'List item. Must always be a direct child of ul or ol.', example: '&lt;ul&gt;\n  &lt;li&gt;Espresso — R28&lt;/li&gt;\n&lt;/ul&gt;', tip: 'You can put any HTML inside li — headings, paragraphs, links.' },
+  { name: '&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;', cat: 'lists', meaning: 'Description list. dl is the wrapper, dt is the term, dd is the definition. Good for FAQs and key-value pairs.', example: '&lt;dl&gt;\n  &lt;dt&gt;Wi-Fi?&lt;/dt&gt;\n  &lt;dd&gt;Yes — ask at the counter.&lt;/dd&gt;\n&lt;/dl&gt;', tip: 'Alternative to details/summary for FAQs.' },
+  // FORMS
+  { name: '&lt;form&gt;', cat: 'forms', meaning: 'Wraps all form elements. action sets where data goes when submitted. method is usually "post".', example: '&lt;form action="#" method="post"&gt;\n  ...\n&lt;/form&gt;', tip: 'action="#" is a placeholder for now. Part 3 handles real submission.' },
+  { name: '&lt;label&gt;', cat: 'forms', meaning: 'A text label for a form field. The for attribute must match the input\'s id. Critical for accessibility.', example: '&lt;label for="email"&gt;Email Address&lt;/label&gt;\n&lt;input type="email" id="email" /&gt;', tip: 'Clicking the label focuses its input — better UX on mobile.' },
+  { name: '&lt;input&gt;', cat: 'forms', meaning: 'A form field. Self-closing. The type attribute changes what it does: text, email, password, checkbox, radio, submit.', example: '&lt;input type="text" id="name" name="name" placeholder="Your name" required /&gt;\n&lt;input type="email" id="email" name="email" required /&gt;', tip: 'type="email" validates email format automatically. required stops empty submission.' },
+  { name: '&lt;textarea&gt;', cat: 'forms', meaning: 'A multi-line text input for longer messages. Has an opening and closing tag — not self-closing.', example: '&lt;textarea id="message" name="message" rows="6" placeholder="Your message..."&gt;&lt;/textarea&gt;', tip: 'rows sets the default visible height. Users can resize it.' },
+  { name: '&lt;select&gt;', cat: 'forms', meaning: 'A dropdown menu. Must contain option tags inside it.', example: '&lt;select id="subject" name="subject"&gt;\n  &lt;option value="general"&gt;General Enquiry&lt;/option&gt;\n  &lt;option value="catering"&gt;Catering Request&lt;/option&gt;\n&lt;/select&gt;', tip: 'The value is what gets submitted. The text is what the user sees.' },
+  { name: '&lt;option&gt;', cat: 'forms', meaning: 'An item inside a select dropdown. The value attribute is the data sent when the form submits.', example: '&lt;option value="catering"&gt;Catering Request&lt;/option&gt;', tip: 'Add selected to make one option the default.' },
+  { name: '&lt;button&gt;', cat: 'forms', meaning: 'A clickable button. type="submit" submits the form. type="button" does nothing without JavaScript.', example: '&lt;button type="submit"&gt;Send Message&lt;/button&gt;\n&lt;button type="button"&gt;Cancel&lt;/button&gt;', tip: 'Always set the type. Without it, the browser guesses.' },
+  // SPECIAL
+  { name: '&lt;details&gt;', cat: 'special', meaning: 'A built-in accordion/toggle element. Content is hidden by default and expands when clicked. No JavaScript needed.', example: '&lt;details&gt;\n  &lt;summary&gt;Do you have Wi-Fi?&lt;/summary&gt;\n  &lt;p&gt;Yes — ask at the counter.&lt;/p&gt;\n&lt;/details&gt;', tip: 'Perfect for your FAQs section on contact.html.' },
+  { name: '&lt;summary&gt;', cat: 'special', meaning: 'The visible, clickable heading inside a details element. Always the first child of details.', example: '&lt;details&gt;\n  &lt;summary&gt;Is parking available?&lt;/summary&gt;\n  &lt;p&gt;Yes, free parking out front.&lt;/p&gt;\n&lt;/details&gt;', tip: 'Add the "open" attribute to details to show it open by default.' },
+  { name: '&lt;table&gt;', cat: 'special', meaning: 'A data table. Use for structured data: price lists, schedules. Not for page layout.', example: '&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Drink&lt;/th&gt;\n    &lt;th&gt;Price&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Latte&lt;/td&gt;\n    &lt;td&gt;R42&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;', tip: 'tr = table row. th = header cell. td = data cell.' },
+  { name: '&lt;!-- comment --&gt;', cat: 'special', meaning: 'A code comment — notes you write for yourself that the browser ignores completely. Never shown to users.', example: '&lt;!-- HERO SECTION --&gt;\n&lt;section id="hero"&gt;\n  ...\n&lt;/section&gt;', tip: 'Use comments to label your sections. Makes your code much easier to read.' },
+];
+
+function highlight(code) {
+  return code
+    .replace(/(&lt;\/?[\w!-]+)/g, '<span class="tag">$1</span>')
+    .replace(/(href|src|alt|class|id|type|name|for|action|method|placeholder|lang|charset|content|rel|rows|value|width|height|loading|title|target)=/g, '<span class="kw">$1</span>=')
+    .replace(/="([^"]*)"/g, '=<span class="val">"$1"</span>');
+}
+
+function renderTags(list) {
+  const grid = document.getElementById('tag-grid');
+  grid.innerHTML = '';
+  list.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = t.cat;
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="tag-name">${t.name}</span>
+        <span class="cat-pill cat-${t.cat}">${t.cat}</span>
+      </div>
+      <div class="meaning">${t.meaning}</div>
+      <div class="example-block">${highlight(t.example)}</div>
+      ${t.tip ? `<div class="tip">${t.tip}</div>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('empty-state').style.display = list.length === 0 ? 'block' : 'none';
+}
+
+let currentCat = 'all';
+let currentSearch = '';
+
+function applyFilters() {
+  let list = tags;
+  if (currentCat !== 'all') list = list.filter(t => t.cat === currentCat);
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(t => t.name.toLowerCase().includes(q) || t.meaning.toLowerCase().includes(q) || t.cat.includes(q));
+  }
+  renderTags(list);
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  currentSearch = e.target.value.trim();
+  applyFilters();
+});
+
+renderTags(tags);
+</script>
+</body>
+</html>
